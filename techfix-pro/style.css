@@ -1,0 +1,469 @@
+<doctype.html<!DOCTYPE <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFix Pro | Contact</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #2864e8;
+      --blue-pale: #e9f0ff;
+      --ink: #192338;
+      --muted: #738093;
+      --border: #e7eaf0;
+      --page: #f8f9fb;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+    }
+
+    .topbar {
+      height: 44px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-bottom: 1px solid #f0f1f4;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      font-size: 14px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #283144;
+      font-size: 9px;
+      text-decoration: none;
+    }
+
+    nav a.active {
+      padding: 5px 9px;
+      color: var(--blue);
+      background: #f0f4ff;
+      border-radius: 4px;
+    }
+
+    main {
+      min-height: 290px;
+      padding: 15px 5% 31px;
+      background: var(--page);
+    }
+
+    .contact-layout {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.14fr;
+      gap: 19px;
+      align-items: start;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .info-card,
+    .message-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .info-card {
+      min-height: 81px;
+      padding: 11px 12px;
+    }
+
+    .icon {
+      width: 21px;
+      height: 21px;
+      margin-bottom: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      background: var(--blue-pale);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .info-card h2 {
+      margin: 0 0 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.5;
+    }
+
+    .info-card a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .message-card {
+      padding: 17px 16px 16px;
+      box-shadow: 0 2px 3px rgba(22, 34, 55, 0.08);
+    }
+
+    .message-card h1 {
+      margin: 0 0 5px;
+      font-size: 14px;
+    }
+
+    .intro {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 9px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #273144;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 8px;
+      color: #333c4d;
+      background: #fff;
+      border: 1px solid #e5e8ee;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 8px;
+    }
+
+    input,
+    select {
+      height: 26px;
+    }
+
+    textarea {
+      min-height: 47px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      outline: 2px solid rgba(40, 100, 232, 0.1);
+    }
+
+    button {
+      width: 100%;
+      height: 28px;
+      margin-top: 1px;
+      color: #fff;
+      background: var(--blue);
+      border: 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(40, 100, 232, 0.25);
+      font-size: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e55cf;
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        padding: 0 4%;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      main {
+        padding: 18px 4% 28px;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .info-card {
+        min-height: 90px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav {
+        gap: 7px;
+      }
+
+      nav a {
+        font-size: 8px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">▦</span>
+      <span>TECHFIX PRO</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="Services.html">Services</a>
+      <a href="gallery.html">Media⌄</a>
+      <a class="active" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="contact-layout">
+      <section class="info-grid" aria-label="Contact information">
+        <article class="info-card">
+          <div class="icon" aria-hidden="true">♥</div>
+          <h2>Visit Us</h2>
+          <p>123 Tech Street<br>Innovation City, IC 10001</p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon" aria-hidden="true">☎</div>
+          <h2>Call Us</h2>
+          <p>
+            <a href="tel:+15551234567">+1 (555) 123-4567</a><br>
+            Mon–Sat: 9AM – 7PM
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon" aria-hidden="true">✉</div>
+          <h2>Email Us</h2>
+          <p>
+            <a href="mailto:hello@techfixpro.com">hello@techfixpro.com</a><br>
+            <a href="mailto:support@techfixpro.com">support@techfixpro.com</a>
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon" aria-hidden="true">◷</div>
+          <h2>Working Hours</h2>
+          <p>Monday – Saturday<br>9:00 AM – 7:00 PM</p>
+        </article>
+      </section>
+
+      <section class="message-card" aria-labelledby="message-heading">
+        <h1 id="message-heading">Send Us a Message</h1>
+        <p class="intro">
+          Fill out the form below and we’ll get back to you as soon as possible.
+        </p>
+
+        <form action="#" method="post">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000">
+            </div>
+
+            <div class="field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option value="computer-repair">Computer repair</option>
+                <option value="phone-repair">Phone repair</option>
+                <option value="data-recovery">Data recovery</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="message">Your Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell us about your device and the issue you’re experiencing..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <button type="submit">➤ &nbsp; Send Message</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFix Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">▦</span>
+      <span>TECHFIX PRO</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="Services.html">Services</a>
+      <a href="gallery.html">Media</a>
+      <a class="active" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="info-grid">
+        <article class="info-card">
+          <div class="icon">♥</div>
+          <h2>Visit Us</h2>
+          <p>123 Tech Street<br>Innovation City, IC 10001</p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon">☎</div>
+          <h2>Call Us</h2>
+          <p><a href="tel:+15551234567">+1 (555) 123-4567</a><br>Mon–Sat: 9AM – 7PM</p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon">✉</div>
+          <h2>Email Us</h2>
+          <p>
+            <a href="mailto:hello@techfixpro.com">hello@techfixpro.com</a><br>
+            <a href="mailto:support@techfixpro.com">support@techfixpro.com</a>
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="icon">◷</div>
+          <h2>Working Hours</h2>
+          <p>Monday – Saturday<br>9:00 AM – 7:00 PM</p>
+        </article>
+      </section>
+
+      <section class="form-card">
+        <h1>Send Us a Message</h1>
+        <p class="intro">
+          Fill out the form below and we’ll get back to you as soon as possible.
+        </p>
+
+        <form action="#" method="post">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000">
+            </div>
+
+            <div class="field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Computer repair</option>
+                <option>Phone repair</option>
+                <option>Data recovery</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your device and the issue you’re experiencing..." required></textarea>
+            </div>
+
+            <div class="field full">
+              <button type="submit">➤ Send Message</button>
+            </
+      
+    </
